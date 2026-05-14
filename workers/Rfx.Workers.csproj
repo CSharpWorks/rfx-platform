@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Rfx.Workers</RootNamespace>
+    <AssemblyName>Rfx.Workers</AssemblyName>
+    <UserSecretsId>rfx-workers-secrets</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <!--
+    ProjectReference gives Workers access to RfxDbContext, all service
+    interfaces, entities, DTOs, and configuration from the API project.
+    This eliminates code duplication and ensures a single source of truth.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\backend\Rfx.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- .NET Worker SDK — provides BackgroundService, IHostedService, IHost -->
+    <PackageReference Include="Microsoft.Extensions.Hosting"                        Version="10.0.0" />
+
+    <!-- Azure Service Bus — ServiceBusWorker consumer -->
+    <PackageReference Include="Azure.Messaging.ServiceBus"                          Version="7.18.4" />
+
+    <!-- Azure Identity — DefaultAzureCredential for managed identity auth -->
+    <PackageReference Include="Azure.Identity"                                       Version="1.13.2" />
+
+    <!-- Redis — distributed cache for match alert dedup and daily caps -->
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis"     Version="10.0.0" />
+
+    <!-- Serilog — structured logging to console and App Insights -->
+    <PackageReference Include="Serilog.Extensions.Hosting"                          Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console"                               Version="6.0.0" />
+    <PackageReference Include="Serilog.Settings.Configuration"                      Version="9.0.0" />
+
+    <!-- Application Insights — telemetry for worker services -->
+    <PackageReference Include="Microsoft.ApplicationInsights.WorkerService"         Version="2.22.0" />
+  </ItemGroup>
+
+</Project>
